@@ -5,9 +5,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 const connectDb = require('./config/connectDb');
-const bcrypt = require('bcryptjs');
-const token = require('jsonwebtoken');
-const {registrationController, verifyEmailController} = require('./controller/authController');
+const {registrationController, verifyEmailController, logInController, ForgotPasswordController, resetPasswordController} = require('./controller/authController');
 
 
 
@@ -20,7 +18,9 @@ app.get('/', (req, res) => {
 
 app.post("/registration", registrationController);
 app.get("/verifyEmail/:token", verifyEmailController);
-
+app.post("/login", logInController);
+app.post("/forgotPassword", ForgotPasswordController);
+app.get("/resetPassword/:token", resetPasswordController);
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
